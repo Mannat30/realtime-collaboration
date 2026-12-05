@@ -1,59 +1,104 @@
-# Realtime Collaboration Platform
+# 🚀 Realtime Collaboration Platform
 
-A full-stack team messaging application with JWT-based authentication, real-time group chat, and one-to-one private messaging. The frontend is built with React and Vite, while the backend uses Java, Spring Boot, WebSocket, and STOMP.
+A full-stack real-time messaging application built with **Java Spring Boot, React, WebSocket, and STOMP**. It supports secure user authentication, real-time group conversations, and one-to-one private messaging with persistent chat history.
 
-## Live Demo
+## 🌐 Live Demo
 
-- **Frontend:** https://realtime-collaboration-nu.vercel.app
-- **Backend API:** https://realtime-collaboration-v7pl.onrender.com
+| Component | Link |
+|---|---|
+| **Live Application** | [https://realtime-collaboration-nu.vercel.app](https://realtime-collaboration-nu.vercel.app) |
+| **Backend API** | [https://realtime-collaboration-v7pl.onrender.com](https://realtime-collaboration-v7pl.onrender.com) |
+| **GitHub Repository** | [Mannat30/realtime-collaboration](https://github.com/Mannat30/realtime-collaboration) |
 
-> The backend is hosted on Render's free instance and may spin down after inactivity. The first request after a period of inactivity can take longer while the service wakes up.
+> **Note:** The backend is hosted on Render's free instance and may spin down after inactivity. The first request after a period of inactivity can take longer while the service wakes up.
 
-## Features
+---
 
-- **User authentication:** Register and log in with email and password; the backend issues JWTs.
-- **Protected APIs:** Authenticated requests use JWT bearer tokens.
-- **Real-time group chat:** Send and receive messages through WebSocket and STOMP.
-- **Private one-to-one chat:** Start a conversation using another registered user's email.
-- **Message persistence:** Group and private messages are stored in the database.
-- **Chat history:** Load previous group messages and private conversations.
-- **Connection feedback:** The interface displays the WebSocket connection status.
-- **Responsive interface:** React-based login, registration, and chat screens.
+## 📸 Screenshots
 
-## Tech Stack
+### 1. Login & Registration
+
+![Login and Registration](./Chat_Login.png)
+
+### 2. Real-Time Group Chat
+
+![WebSocket Connected Chat](./WebSocket%20connected%20chat.png)
+
+### 3. One-to-One Private Chat
+
+![Private Chat](./Private%20chat.png)
+
+---
+
+## ✨ Features
+
+- **User Authentication:** Secure registration and login using email and password.
+- **JWT Authentication:** Token-based authentication for protected APIs.
+- **Real-Time Group Chat:** Send and receive messages instantly using WebSocket and STOMP.
+- **Private Messaging:** Communicate directly with another registered user using their email address.
+- **Message Persistence:** Store group and private messages in the database.
+- **Chat History:** Retrieve previously sent and received messages.
+- **WebSocket Connection Status:** View the real-time connection status in the interface.
+- **Responsive UI:** Clean and responsive React-based interface.
+- **Cloud Deployment:** Frontend and backend deployed independently.
+
+---
+
+## 🛠️ Tech Stack
 
 | Layer | Technologies |
 |---|---|
 | Frontend | React 19, Vite, JavaScript, Axios |
-| Real-time communication | WebSocket, STOMP, @stomp/stompjs |
-| Backend | Java 17, Spring Boot 3, Spring Security, Spring Data JPA |
-| Authentication | JWT |
-| Database | MySQL-compatible database (TiDB Cloud Starter in deployment) |
-| Build tools | Maven, npm |
-| Deployment | Vercel (frontend), Render (backend) |
+| Backend | Java 17, Spring Boot 3.5.6 |
+| Security | Spring Security, JWT |
+| Real-Time Communication | WebSocket, STOMP |
+| Database | MySQL / TiDB Cloud Starter |
+| ORM | Spring Data JPA, Hibernate |
+| Build Tools | Maven, npm |
+| Containerization | Docker, Docker Compose |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
+| Database Hosting | TiDB Cloud |
 
-## Architecture
+---
 
-\`\`\`text
-Browser
-  |
-  | React application
-  v
-Vercel frontend
-  |
-  | HTTPS REST API + secure WebSocket (WSS)
-  v
-Render Spring Boot backend
-  |
-  | JDBC / TLS
-  v
-TiDB Cloud (MySQL-compatible database)
-\`\`\`
+## 🏗️ System Architecture
 
-## Project Structure
+```text
+                 USER / BROWSER
+                       |
+                       v
+              REACT FRONTEND
+                  (Vercel)
+                       |
+             HTTPS REST API
+             Secure WebSocket
+                       |
+                       v
+             SPRING BOOT BACKEND
+                  (Render)
+                       |
+                 Spring Security
+                    JWT Auth
+                       |
+                 WebSocket
+                    STOMP
+                       |
+                       v
+              SPRING DATA JPA
+                       |
+                       v
+               TiDB CLOUD
+              MySQL Compatible
+```
 
-\`\`\`text
+---
+
+## 📂 Project Structure
+
+```text
 realtime-collaboration/
+│
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
@@ -62,6 +107,7 @@ realtime-collaboration/
 │   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
+│
 ├── src/
 │   └── main/
 │       ├── java/com/realtime/realtime/
@@ -72,135 +118,203 @@ realtime-collaboration/
 │       │   ├── repository/
 │       │   ├── security/
 │       │   └── service/
+│       │
 │       └── resources/
+│
 ├── Dockerfile
 ├── compose.yaml
-└── pom.xml
-\`\`\`
+├── pom.xml
+├── mvnw
+└── README.md
+```
 
-## Run Locally
+---
+
+## ⚙️ Run Locally
 
 ### Prerequisites
 
+Make sure you have installed:
+
 - Java 17
 - Node.js and npm
-- MySQL Server (or a compatible MySQL database)
+- MySQL Server (or a compatible database)
+- Maven
 - Git
+- Docker (optional)
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
-\`\`\`bash
+```bash
 git clone https://github.com/Mannat30/realtime-collaboration.git
 cd realtime-collaboration
-\`\`\`
+```
 
-### 2. Create the database
+### 2. Create the Database
 
-Connect to your MySQL server and run:
+Open MySQL and execute:
 
-\`\`\`sql
+```sql
 CREATE DATABASE realtime_collaboration;
-\`\`\`
+```
 
-### 3. Configure the backend
+### 3. Configure Backend Environment
 
-Create your local Spring Boot configuration at src/main/resources/application.yaml (or provide the equivalent environment variables).
+Create your local configuration file:
 
-Configure the datasource URL, database username and password, and JWT settings for your environment. For a local MySQL instance, the JDBC URL will look like:
+`src/main/resources/application.yaml`
 
-\`\`\`text
-jdbc:mysql://localhost:3306/realtime_collaboration
-\`\`\`
+Configure your database connection and JWT settings.
 
-Keep credentials and JWT secrets out of source control. Do not commit your local .env or production configuration.
+Example datasource configuration:
 
-### 4. Start the backend
+```yaml
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/realtime_collaboration
+    username: your_username
+    password: your_password
 
-From the repository root:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
 
-\`\`\`bash
+server:
+  port: 8080
+```
+
+Configure your JWT secret using the environment settings expected by the backend.
+
+**Important:** Never commit database credentials, JWT secrets, or production configuration files to GitHub.
+
+### 4. Start the Backend
+
+From the project root:
+
+```bash
 mvn spring-boot:run
-\`\`\`
+```
 
-The backend uses port 8080 by default unless configured otherwise.
+Backend runs at:
 
-### 5. Start the frontend
+`http://localhost:8080`
+
+### 5. Start the Frontend
 
 Open another terminal:
 
-\`\`\`bash
+```bash
 cd frontend
 npm install
 npm run dev
-\`\`\`
+```
 
-Open the local URL printed by Vite, usually:
+Frontend runs at:
 
-\`\`\`text
-http://localhost:5173
-\`\`\`
+`http://localhost:5173`
 
-For a separately hosted frontend, configure these Vite environment variables before building:
+---
 
-| Variable | Example |
-|---|---|
-| VITE_API_URL | https://your-backend-domain |
-| VITE_WS_URL | wss://your-backend-domain/ws |
+## 🔌 API & WebSocket Routes
 
-The API variable is the backend base URL (without a trailing slash). The WebSocket variable points to the backend's /ws endpoint.
+### REST API
 
-## Main API and Messaging Routes
-
-| Type | Route / Destination | Purpose |
+| Method | Endpoint | Description |
 |---|---|---|
-| REST | POST /api/auth/register | Register an account |
-| REST | POST /api/auth/login | Log in and obtain a JWT |
-| REST | GET /api/chat/history | Load group chat history |
-| REST | GET /api/private/messages?with={email} | Load a private conversation |
-| WebSocket | /ws | Establish the WebSocket connection |
-| STOMP publish | /app/chat | Send a group message |
-| STOMP subscribe | /topic/messages | Receive group messages |
-| STOMP publish | /app/private-chat | Send a private message |
-| STOMP subscribe | /user/queue/private | Receive private messages |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate and obtain JWT |
+| GET | `/api/chat/history` | Retrieve group chat history |
+| GET | `/api/private/messages?with={email}` | Retrieve private conversation |
 
-Authenticated REST requests and WebSocket/STOMP connections use the JWT issued at login.
+### WebSocket / STOMP
 
-## Deployment
+| Type | Destination | Purpose |
+|---|---|---|
+| WebSocket | `/ws` | Establish WebSocket connection |
+| STOMP Publish | `/app/chat` | Send group messages |
+| STOMP Subscribe | `/topic/messages` | Receive group messages |
+| STOMP Publish | `/app/private-chat` | Send private messages |
+| STOMP Subscribe | `/user/queue/private` | Receive private messages |
 
-- **Frontend:** Vercel, connected to the GitHub repository with the root directory set to frontend and the Vite preset.
-- **Backend:** Render Web Service, built from the repository's root Dockerfile.
-- **Database:** TiDB Cloud Starter using its MySQL-compatible endpoint and TLS connection.
+Authenticated REST requests and messaging connections use JWT authentication.
 
-Set production environment variables in the hosting provider's dashboard. Never put database passwords, JWT secrets, or other credentials in this README or in frontend variables.
+---
 
-The Render free service can spin down when inactive, so the first request after inactivity may be delayed. The frontend remains available while the backend wakes up.
+## ☁️ Deployment
 
-## Basic Test Flow
+The application is deployed using separate cloud services:
 
-1. Open the live frontend.
-2. Register a test account and log in.
-3. Confirm the WebSocket status shows **Connected**.
-4. Open the app in another browser or private window and log in with another account.
-5. Send a group message and confirm it appears in both sessions.
-6. Select the other account's email in Private Chat and test one-to-one messaging.
-7. Refresh the page and verify that saved chat history loads.
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | TiDB Cloud Starter |
 
-## Security Notes
+### Frontend Deployment
+- Connected GitHub repository to Vercel.
+- Root directory: `frontend`
+- Framework preset: Vite.
+- Configured backend API and WebSocket environment variables.
 
-- Keep database credentials and JWT secrets private.
-- Use HTTPS and WSS for deployed environments.
-- Restrict production CORS and WebSocket allowed origins to trusted frontend domains.
-- Derive sender identity from the authenticated principal on the backend; do not trust a sender name supplied by the browser.
-- Review authentication and authorization rules before using the application with real users.
+### Backend Deployment
+- Deployed Spring Boot application on Render using the root `Dockerfile`.
+- Configured production environment variables.
+- Connected the backend to the cloud database.
 
-## Future Improvements
+### Database Deployment
+- Created a MySQL-compatible database on TiDB Cloud Starter.
+- Configured TLS-secured database connectivity.
 
-- Online/offline presence indicators
-- Typing indicators and read receipts
-- User search and contact list
-- Message pagination and search
-- Automated integration and end-to-end tests
+---
 
-## Author
+## 🧪 Basic Testing Flow
 
-Developed as a full-stack Java and React project.
+1. Open the [Live Application](https://realtime-collaboration-nu.vercel.app).
+2. Register a new account.
+3. Log in using your credentials.
+4. Verify that the WebSocket status displays **Connected**.
+5. Open the application in another browser or private window.
+6. Register and log in with another account.
+7. Send a group message and verify that both users receive it.
+8. Start a private conversation using the other user's email.
+9. Refresh the application and verify that chat history is retained.
+
+---
+
+## 🔐 Security Considerations
+
+- JWT-based authentication for protected endpoints.
+- Password handling through backend security mechanisms.
+- HTTPS and secure WebSocket connections in production.
+- CORS and WebSocket origin restrictions.
+- Database credentials and JWT secrets stored as environment variables.
+- Sender identity should be derived from the authenticated backend principal.
+
+---
+
+## 🚀 Future Improvements
+
+- Online/offline user presence.
+- Typing indicators.
+- Message read receipts.
+- User search and contact list.
+- Message pagination and search.
+- Group creation and management.
+- Automated integration and end-to-end testing.
+
+---
+
+## 👩‍💻 Author
+
+**Mannat Sharma**
+
+B.Tech Student | Java Full Stack Developer
+
+- GitHub: [@Mannat30](https://github.com/Mannat30)
+- Project Repository: [Realtime Collaboration Platform](https://github.com/Mannat30/realtime-collaboration)
+- Live Project: [Try the Application](https://realtime-collaboration-nu.vercel.app)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
